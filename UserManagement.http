@@ -1,0 +1,47 @@
+@UserManagement_HostAddress = http://localhost:5213
+
+
+
+### Get all users
+GET {{UserManagement_HostAddress}}/users
+Accept: application/json
+Authorization: Bearer my-secret-token
+
+### Get user by ID
+GET {{UserManagement_HostAddress}}/users/1
+Accept: application/json
+Authorization: Bearer my-secret-token
+
+
+
+### Create a new user
+POST {{UserManagement_HostAddress}}/users
+Content-Type: application/json
+Authorization: Bearer my-secret-token
+
+{
+  "name": "Charlie",
+  "email": "charlie@example.com"
+}
+
+
+### Update an existing user
+PUT {{UserManagement_HostAddress}}/users/3
+Content-Type: application/json
+Authorization: Bearer my-secret-token
+
+{
+  "id": 3,
+  "name": "Alice 2134099*=",
+  "email": "alice.updated+10@gmail.com"
+}
+
+### Delete a user
+DELETE {{UserManagement_HostAddress}}/users/4
+Accept: application/json
+Authorization: Bearer my-secret-token
+
+### Search for user existence by name
+GET {{UserManagement_HostAddress}}/users/search?name=Alice
+Accept: application/json
+Authorization: Bearer my-secret-token
